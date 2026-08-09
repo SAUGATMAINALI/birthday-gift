@@ -4,8 +4,8 @@ A birthday gift website for Aakriti's 23rd birthday (August 29, 2026).
 
 ## Features
 
-- Hero with countdown timer to the birthday
-- Photo & video gallery with lightbox
+- Hero section with Aakriti's name
+- Photo gallery with lightbox
 - Personal letter section (edit `letter.md`)
 - "23 Reasons I Love You" flip cards (edit `reasons.txt`)
 - Spotify track embed
@@ -16,14 +16,12 @@ A birthday gift website for Aakriti's 23rd birthday (August 29, 2026).
 ```
 ├── index.html          # Main page
 ├── styles.css          # All styles (mobile-first)
-├── script.js           # Countdown, gallery, lightbox, confetti
+├── script.js           # Gallery, lightbox, confetti
 ├── letter.md           # Edit: your letter content
 ├── reasons.txt         # Edit: 23 reasons (one per line)
-├── gallery-data.json   # Edit: photo/video captions
+├── gallery-data.json   # Edit: photo captions
 ├── assets/
-│   ├── photos/         # WebP (hero/gallery/thumb sizes)
-│   ├── videos/         # MP4 files
-│   └── thumbnails/     # Video poster frames
+│   └── photos/         # WebP (hero/gallery/thumb sizes)
 └── fonts/              # Self-hosted fonts (Playfair Display, DM Sans)
 ```
 

@@ -7,18 +7,12 @@
 
 /* ---------- Configuration ---------- */
 
-const BIRTHDAY = new Date('2026-08-29T00:00:00');
 const CONFETTI_DURATION = 6000;
 const REASON_FLIP_DELAY = 60;
 
 /* ---------- Helpers ---------- */
 
 const $ = (sel) => document.querySelector(sel);
-const $$ = (sel) => document.querySelectorAll(sel);
-
-function pad2(n) {
-  return String(n).padStart(2, '0');
-}
 
 function escapeHtml(str) {
   const div = document.createElement('div');
@@ -26,50 +20,24 @@ function escapeHtml(str) {
   return div.innerHTML;
 }
 
-/* ---------- Hero background ---------- */
+/* ---------- Hero name (alternating) ---------- */
 
-async function setHeroImage() {
-  try {
-    const data = await fetch('gallery-data.json').then((r) => r.json());
-    const firstPhoto = data.find((item) => item.type === 'photo');
-    if (firstPhoto) {
-      const img = $('#hero-image');
-      img.src = firstPhoto.hero || firstPhoto.src;
-      img.alt = '';
-    }
-  } catch (err) {
-    console.warn('Could not load hero image:', err);
-  }
-}
+function alternateHeroName() {
+  const el = $('#hero-name');
+  if (!el) return;
+  const names = ['Puko', 'Penguin'];
+  let index = 0;
+  el.textContent = names[0];
 
-/* ---------- Countdown ---------- */
-
-function updateCountdown() {
-  const now = new Date();
-  const diff = BIRTHDAY - now;
-
-  const daysEl = $('#cd-days');
-  const hoursEl = $('#cd-hours');
-  const minutesEl = $('#cd-minutes');
-  const secondsEl = $('#cd-seconds');
-
-  if (diff <= 0) {
-    const cd = $('#countdown');
-    cd.innerHTML =
-      '<div class="countdown-ended">It\'s your birthday, Aakriti! 🎉🎂</div>';
-    return;
-  }
-
-  const totalSeconds = Math.floor(diff / 1000);
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-
-  daysEl.textContent = pad2(days);
-  hoursEl.textContent = pad2(hours);
-  minutesEl.textContent = pad2(minutes);
-  secondsEl.textContent = pad2(seconds);
+  setInterval(() => {
+    index = (index + 1) % names.length;
+    el.style.opacity = '0';
+    el.style.transition = 'opacity 0.5s ease';
+    setTimeout(() => {
+      el.textContent = names[index];
+      el.style.opacity = '1';
+    }, 500);
+  }, 3000);
 }
 
 /* ---------- Simple markdown renderer ---------- */
@@ -170,14 +138,6 @@ function buildGallery(data) {
 
     el.appendChild(img);
 
-    if (item.type === 'video') {
-      const badge = document.createElement('span');
-      badge.className = 'play-badge';
-      badge.innerHTML =
-        '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>';
-      el.appendChild(badge);
-    }
-
     el.addEventListener('click', () => openLightbox(index));
     el.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
@@ -210,8 +170,6 @@ function openLightbox(index) {
 }
 
 function closeLightbox() {
-  const video = lightboxContent.querySelector('video');
-  if (video) video.pause();
   lightbox.close();
   document.body.style.overflow = '';
 }
@@ -224,21 +182,10 @@ function renderLightboxItem() {
   lightboxCaption.textContent = item.caption || '';
   lightboxCounter.textContent = `${lightboxIndex + 1} / ${galleryData.length}`;
 
-  if (item.type === 'video') {
-    const video = document.createElement('video');
-    video.src = item.src;
-    video.poster = item.poster;
-    video.controls = true;
-    video.playsInline = true;
-    video.preload = 'metadata';
-    video.autoplay = true;
-    lightboxContent.appendChild(video);
-  } else {
-    const img = document.createElement('img');
-    img.src = item.src;
-    img.alt = item.caption || '';
-    lightboxContent.appendChild(img);
-  }
+  const img = document.createElement('img');
+  img.src = item.src;
+  img.alt = item.caption || '';
+  lightboxContent.appendChild(img);
 }
 
 function nextItem() {
@@ -446,9 +393,7 @@ document.addEventListener('touchstart', (e) => {
 /* ---------- Init ---------- */
 
 async function init() {
-  setHeroImage();
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
+  alternateHeroName();
 
   try {
     const data = await fetch('gallery-data.json').then((r) => r.json());
