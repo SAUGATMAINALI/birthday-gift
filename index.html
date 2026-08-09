@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A birthday gift for Aakriti - Happy 23rd Birthday!">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>Aakriti • Happy 23rd Birthday</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="fonts/playfair-display-regular.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="fonts/playfair-display-700.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="fonts/dm-sans-regular.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="fonts/dm-sans-600.woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+    <div id="confetti-canvas"></div>
+    
+    <!-- Hero Section -->
+    <header class="hero" id="hero">
+        <div class="hero-bg" aria-hidden="true">
+            <img id="hero-image" src="" alt="" aria-hidden="true">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-name">Aakriti</h1>
+            <p class="hero-subtitle">Happy 23rd Birthday</p>
+            <div class="countdown" id="countdown" aria-live="polite" aria-label="Time until birthday">
+                <div class="countdown-item">
+                    <span class="countdown-value" id="cd-days">00</span>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="cd-hours">00</span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="cd-minutes">00</span>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="cd-seconds">00</span>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+            </div>
+            <a href="#gallery" class="scroll-indicator" aria-label="Scroll to gallery">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 5v14M19 12l-7 7-7-7"/>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- Gallery Section -->
+    <main>
+        <section class="gallery" id="gallery" aria-label="Photo and video gallery">
+            <div class="container">
+                <header class="section-header">
+                    <h2 class="section-title">Memories</h2>
+                    <p class="section-subtitle">Moments we've shared together</p>
+                </header>
+                <div class="gallery-grid" id="gallery-grid" role="list">
+                </div>
+            </div>
+        </section>
+
+        <!-- Letter Section -->
+        <section class="letter" id="letter" aria-label="Birthday letter">
+            <div class="container">
+                <header class="section-header">
+                    <h2 class="section-title">A Letter for You</h2>
+                </header>
+                <article class="letter-content" id="letter-content">
+                </article>
+            </div>
+        </section>
+
+        <!-- Reasons Section -->
+        <section class="reasons" id="reasons" aria-label="Reasons I love you">
+            <div class="container">
+                <header class="section-header">
+                    <h2 class="section-title">23 Reasons I Love You</h2>
+                    <p class="section-subtitle">One for each year</p>
+                </header>
+                <div class="reasons-grid" id="reasons-grid" role="list">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="spotify-embed">
+                    <iframe 
+                        src="https://open.spotify.com/embed/track/2MtglSNxsi7wAHx0WfQLTC" 
+                        width="100%" 
+                        height="152" 
+                        frameborder="0" 
+                        allowtransparency="true" 
+                        allow="encrypted-media"
+                        title="Spotify track embed">
+                    </iframe>
+                </div>
+                <div class="footer-actions">
+                    <button class="btn btn-primary" id="copy-link" aria-label="Copy link to this page">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        <span>Copy Link</span>
+                    </button>
+                    <div class="qr-code" id="qr-code" aria-label="QR code linking to this page"></div>
+                </div>
+            </div>
+            <p class="footer-credit">Made with love for Aakriti's 23rd Birthday • August 29, 2026</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <dialog class="lightbox" id="lightbox" aria-modal="true" aria-label="Media viewer">
+        <button class="lightbox-close" id="lightbox-close" aria-label="Close viewer">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous item">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </button>
+        <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next item">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        </button>
+        <div class="lightbox-content" id="lightbox-content"></div>
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+        <div class="lightbox-counter" id="lightbox-counter" aria-live="polite"></div>
+    </dialog>
+
+    <script src="script.js" type="module"></script>
+</body>
+</html>

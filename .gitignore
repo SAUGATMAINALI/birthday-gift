@@ -1,0 +1,10 @@
+# Original media (duplicated into assets/ after optimization)
+WhatsApp*.jpeg
+WhatsApp*.mp4
+
+# Build tools (not needed in repo)
+optimize-assets.py
+
+# OS noise
+.DS_Store
+Thumbs.db
